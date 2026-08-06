@@ -1,0 +1,156 @@
+﻿/* --- Base Reset --- */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+body { background-color: #121212; color: #ffffff; overflow: hidden; }
+.app-container { display: flex; height: 100vh; }
+
+/* --- Sidebar --- */
+.sidebar { width: 250px; background-color: #1e1e1e; border-right: 1px solid #333333; display: flex; flex-direction: column; }
+.app-logo { padding: 15px 20px; font-size: 24px; color: #bb86fc; text-align: center; border-bottom: 1px solid #333333; font-weight: bold; }
+.nav-links { list-style: none; margin-top: 5px; }
+.nav-links li { padding: 6px 20px; margin-bottom: 2px; cursor: pointer; color: #aaaaaa; border-left: 3px solid transparent; transition: 0.2s; }
+.nav-links li:hover { background-color: #2c2c2c; color: #ffffff; }
+.nav-links li.active { color: #ffffff; background-color: #2c2c2c; border-left: 3px solid #bb86fc; }
+
+/* --- Main Content --- */
+.main-content { 
+    flex: 1; 
+    display: flex; 
+    flex-direction: column; 
+    /* टॉप पैडिंग को 0px कर दिया है, ताकि ऊपर कोई जगह ना बचे */
+    padding: 0px 5px 5px 5px; 
+    overflow-y: auto;
+    justify-content: flex-start; 
+}
+
+header { 
+    border-bottom: 1px solid #333333; 
+    /* टॉप पैडिंग और मार्जिन दोनों को जबरदस्ती 0 कर दिया है */
+    padding-top: 0px !important; 
+    margin-top: 0px !important; 
+    padding-bottom: 5px; 
+    margin-bottom: 5px; 
+}
+
+#page-title { 
+    font-size: 26px; 
+    /* हेडिंग के ऊपर का डिफ़ॉल्ट स्पेस भी ज़ीरो कर दिया है */
+    margin-top: 0px !important; 
+    margin-bottom: 0px; 
+    line-height: 1; 
+}
+#current-date { 
+    color: #aaaaaa; 
+    font-size: 13px; 
+    margin-top: 2px; 
+}
+
+#content-area { 
+    background-color: #1e1e1e; 
+    /* अंदर के डाटा को फैलने के लिए ज्यादा जगह दी गई है */
+    padding: 5px 10px; 
+    border-radius: 8px; 
+    border: 1px solid #333333; 
+    min-height: 200px; 
+    flex: 1;
+    overflow-y: auto;
+    display: block;
+}
+
+.view-section { 
+    color: #ffffff; 
+    font-size: 16px; 
+    line-height: 1.5; 
+    width: 100%; 
+    box-sizing: border-box; 
+}
+
+/* ==========================================
+   CANVAS MODULE OVERLAY STYLES
+   ========================================== */
+#canvas-master-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: #000000; z-index: 9999; overflow: hidden; }
+#canvas-master-overlay #viewport { width: 100%; height: 100%; position: relative; cursor: grab; }
+#canvas-master-overlay #viewport:active { cursor: grabbing; }
+#canvas-master-overlay.read-only #viewport { cursor: move; }
+#canvas-master-overlay.read-only .node, #canvas-master-overlay.read-only .edge-hit-path { cursor: default; }
+
+#canvas-master-overlay #canvas {
+    position: absolute; transform-origin: 0 0; width: 10000px; height: 10000px;
+    background-image: radial-gradient(circle, #333 1px, transparent 1px); background-size: 24px 24px;
+}
+#canvas-master-overlay #svg-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Canvas UI Elements */
+.edge-hit-path { stroke: transparent; stroke-width: 20; fill: none; pointer-events: visibleStroke; cursor: pointer; }
+.edge-visible-path { stroke-width: 2; fill: none; pointer-events: none; transition: stroke 0.2s; }
+.edge-group.selected .edge-visible-path { stroke: #a371f7 !important; stroke-width: 3; }
+.edge-svg-text { font-size: 14px; font-weight: bold; pointer-events: none; user-select: none; }
+
+.node { position: absolute; background-color: #1e1e1e; border: 2px solid #444; border-radius: 8px; padding: 15px; min-width: 100px; min-height: 40px; box-sizing: border-box; box-shadow: 0 4px 6px rgba(0,0,0,0.4); }
+.node.selected { border-color: #a371f7; }
+.node-content { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; outline: none; cursor: pointer; word-break: break-word; user-select: none; }
+.node-content[contenteditable="true"] { cursor: text; user-select: text; }
+
+.handle { position: absolute; display: none; background: #a371f7; z-index: 10; }
+.node.selected .handle { display: block; }
+#canvas-master-overlay.read-only .handle { display: none !important; }
+
+.resize-handle { width: 10px; height: 10px; border-radius: 2px; border: 1px solid #fff; }
+.nw { top: -6px; left: -6px; cursor: nwse-resize; } .ne { top: -6px; right: -6px; cursor: nesw-resize; }
+.sw { bottom: -6px; left: -6px; cursor: nesw-resize; } .se { bottom: -6px; right: -6px; cursor: nwse-resize; }
+.connect-handle { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; }
+.n-side { top: -8px; left: calc(50% - 6px); cursor: crosshair; } .s-side { bottom: -8px; left: calc(50% - 6px); cursor: crosshair; }
+.e-side { top: calc(50% - 6px); right: -8px; cursor: crosshair; } .w-side { top: calc(50% - 6px); left: -8px; cursor: crosshair; }
+
+.canvas-toolbar { position: absolute; background-color: #2a2a2a; border: 1px solid #444; border-radius: 6px; padding: 5px; display: none; gap: 5px; z-index: 1000; box-shadow: 0 4px 10px rgba(0,0,0,0.5); cursor: default; }
+.canvas-toolbar button, .canvas-toolbar label { background-color: #444; color: #fff; border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; display: inline-block; }
+.canvas-toolbar button:hover, .canvas-toolbar label:hover { background-color: #555; }
+.canvas-toolbar button.btn-focus { background-color: #a371f7; font-weight: bold; }
+.canvas-toolbar input[type="color"] { display: none; }
+
+.edge-text-editor { position: absolute; background: #000; color: #fff; border: 1px solid #a371f7; border-radius: 4px; padding: 4px 8px; font-size: 14px; transform: translate(-50%, -50%); outline: none; z-index: 100; display: none; min-width: 50px; text-align: center; }
+
+#side-toolbar { position: absolute; top: 50%; right: 20px; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 1000; }
+.side-btn { background-color: #1e1e1e; color: #fff; border: 1px solid #444; border-radius: 8px; width: 45px; height: 45px; font-size: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.4); }
+.side-btn:hover { background-color: #333; }
+
+#btn-canvas-back { position: absolute; top: 20px; left: 20px; z-index: 1001; background-color: #1e1e1e; color: #bb86fc; border: 2px solid #bb86fc; padding: 10px 20px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+#btn-canvas-back:hover { background-color: #bb86fc; color: #000; }
+/* --- MOBILE MENU BUTTON BASE --- */
+#mobile-menu-btn {
+    display: none; /* डेस्कटॉप पर छुपा कर रखें */
+    font-size: 28px;
+    cursor: pointer;
+    color: #333;
+}
+
+/* --- SMARTPHONE RESPONSIVE LOGIC (MEDIA QUERIES) --- */
+@media screen and (max-width: 768px) {
+    /* फोन पर मेनू बटन दिखाएं */
+    #mobile-menu-btn {
+        display: block; 
+    }
+
+    /* साइडबार को स्क्रीन से बाहर छुपा दें */
+    .sidebar {
+        position: fixed;
+        left: -100%; /* स्क्रीन के लेफ्ट में बाहर कर दिया */
+        top: 0;
+        height: 100vh;
+        width: 250px; 
+        z-index: 9999; /* सबसे ऊपर दिखे */
+        transition: left 0.3s ease; /* स्मूथ स्लाइडिंग एनीमेशन */
+        box-shadow: 2px 0 10px rgba(0,0,0,0.5);
+    }
+
+    /* जब बटन दबाएंगे तो यह क्लास जुड़ेगी और साइडबार अंदर आ जाएगा */
+    .sidebar.active {
+        left: 0; 
+    }
+
+    /* मेन कंटेंट को पूरी स्क्रीन लेने दें */
+    .main-content {
+        width: 100%;
+        margin-left: 0 !important;
+        padding: 10px;
+    }
+} 

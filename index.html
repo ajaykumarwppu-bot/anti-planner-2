@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anti Planner 2</title>
+    
+    <!-- 🌟 PREMIUM FONT ADD KIYA HAI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="sidebar">
+            <h2 class="app-logo">Anti Planner 2</h2>
+            <ul class="nav-links">
+                <li id="nav-dashboard" class="active" onclick="switchTab('dashboard', 'Dashboard')">Dashboard</li>
+                <li id="nav-subject" onclick="switchTab('subject', 'Subject Tracker')">Subject Tracker</li>
+                <li id="nav-calendar" onclick="switchTab('calendar', 'Calendar')">Calendar</li>
+                <li id="nav-goal" onclick="switchTab('goal', 'Goal Tracker')">Goal Tracker</li>
+                <li id="nav-habit" onclick="switchTab('habit', 'Habit Tracker')">Habit Tracker</li>
+                <li id="nav-task" onclick="switchTab('task', 'Task Tracker')">Task Tracker</li>
+                <li id="nav-canvas" onclick="switchTab('canvas', 'Free Canvas')">Free Canvas</li>
+                <li id="nav-time" onclick="switchTab('time', 'Time Tracker')">Time Tracker</li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <!-- 🌟 हेडर में डिस्प्ले फ्लेक्स और मेनू बटन जोड़ा गया है -->
+            <header style="padding-left: 0px; margin-left: 0px; display: flex; align-items: center; gap: 15px;">
+                <!-- मोबाइल मेनू बटन (डेस्कटॉप पर CSS से हाइड रहेगा) -->
+                <span id="mobile-menu-btn" onclick="toggleSidebar()">☰</span>
+                
+                <div>
+                    <h1 id="page-title" style="margin: 0;">Dashboard</h1>
+                    <p id="current-date" style="margin: 0;">Loading date...</p>
+                </div>
+            </header>
+            
+            <div id="content-area">
+                <div id="view-dashboard" class="view-section">Dashboard content will load here...</div>
+                <div id="view-subject" class="view-section" style="display:none;">Subject Tracker content will load here...</div>
+                <div id="view-calendar" class="view-section" style="display:none;">Calendar content will load here...</div>
+                <div id="view-goal" class="view-section" style="display:none;">Goal Tracker content will load here...</div>
+                <div id="view-habit" class="view-section" style="display:none;">Habit Tracker content will load here...</div>
+                <div id="view-task" class="view-section" style="display:none;">Task Tracker content will load here...</div>
+                <div id="view-canvas" class="view-section" style="display:none;">Opening Canvas...</div>
+                <div id="view-time" class="view-section" style="display:none;">Time Tracker will load here...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+
+    <!-- Canvas Modules -->
+    <script src="modules/canvas/canvas.ui.js"></script>
+    <script src="modules/canvas/canvas.engine.js"></script>
+    <script src="modules/canvas/canvas.js"></script>
+    
+    <!-- Dashboard Modules -->
+    <script src="modules/dashboard/cards.js"></script>
+    <script src="modules/dashboard/routine.js"></script>
+    <script src="modules/dashboard/index.js"></script>
+    
+    <!-- Subject Tracker Modules -->
+    <script src="modules/subject_tracker/manager.js"></script>
+    <script src="modules/subject_tracker/index.js"></script>
+    <script src="modules/subject_tracker/ui.js"></script>
+    
+    <script src="modules/subject_tracker/chapter_roadmap.js"></script>
+    <script src="modules/subject_tracker/study_source.js"></script>
+    <script src="modules/subject_tracker/topic.js"></script>
+    <script src="modules/subject_tracker/revision.js"></script>
+    <script src="modules/subject_tracker/notes.js"></script>
+    <script src="modules/subject_tracker/custom_canvas.js"></script>
+    <script src="modules/subject_tracker/auto_mindmap.js"></script>
+    <script src="modules/subject_tracker/question_recall.js"></script>
+    
+    <!-- 🌟 नई रीड-ओनली हिस्ट्री टाइम मशीन फाइल -->
+    <script src="modules/subject_tracker/history.js"></script>
+
+    <!-- Other Modules -->
+    <script src="modules/calendar.js"></script>
+    <script src="modules/goal_tracker.js"></script>
+    <script src="modules/habit_tracker.js"></script>
+    <script src="modules/task_tracker.js"></script>
+    
+    <!-- Time Tracker Modules -->
+    <script src="modules/time_tracker/index.js"></script>
+    <script src="modules/time_tracker/ui.js"></script>
+    <script src="modules/time_tracker/timeline.js"></script>
+    <script src="modules/time_tracker/entry.js"></script>
+    <script src="modules/time_tracker/limits.js"></script>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
